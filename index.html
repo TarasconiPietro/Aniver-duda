@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <script defer src="script.js"></script>
+    <style type="text/tailwindcss">
+        @layer components {
+            @keyframes scroll-horizontal {
+        0% {
+          background-position: 0 0;
+        }
+        100% {
+          background-position: -100% 0;
+        }
+      }
+        .container{
+            @apply bg-gray-800 text-[#e67e6c]
+        }
+      .animate-bg-scroll {
+        animation: scroll-horizontal 20s linear infinite;
+        background-repeat: repeat-x;
+        background-size: auto 100%;
+      }
+        }
+    </style>
+    <title>NIVER DA DUDOCA</title>
+</head>
+<body class="m-0 p-0 overflow-hidden">
+
+  <!-- Fundo fixo animado -->
+  <div class="fixed inset-0 bg-[url(painel.png)] animate-bg-scroll z-0"></div>
+
+  <!-- Conteúdo central acima do fundo -->
+  <div class="relative z-10 flex items-center justify-center h-screen">
+    <div id="container" class="text-center">
+      <button 
+        onclick="mostrarPresente()" 
+        class="bg-[#ff9eea] text-[#fa4b4e] px-6 py-3 rounded-xl text-xl font-semibold shadow-lg hover:bg-[#ff9ecd] transition">
+        🎈Abrir presente🎁
+      </button>
+    </div>
+  </div>
+    <div id="presente" class="hidden fixed inset-0 bg-black/70 z-20 flex items-center justify-center">
+    <img src="presente.png" alt="Presente" class="max-w-[90%] max-h-[90%] rounded-2xl shadow-2xl">
+  </div>
+
+  <script>
+    function mostrarPresente() {
+      document.getElementById("presente").classList.remove("hidden");
+    }
+  </script>
+</body>
+</html
